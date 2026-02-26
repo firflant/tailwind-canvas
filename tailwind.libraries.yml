@@ -1,0 +1,8 @@
+global-styling:
+  css:
+    theme:
+      dist/styles.css: {}
+  js:
+    js/main.js: {}
+  dependencies:
+    - core/drupal

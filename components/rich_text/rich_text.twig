@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Rich text SDC: prose wrapper for formatted HTML text.
+ *
+ * Props: text (rich HTML string or field item with 'processed').
+ */
+#}
+<article class="prose prose-lg prose-invert max-w-none">
+  {% if text %}
+    {{ text }}
+  {% endif %}
+</article>

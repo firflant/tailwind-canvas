@@ -1,0 +1,10 @@
+/**
+ * @file
+ * Navbar component styles.
+ */
+
+#main-navbar.sticky-nav-active {
+  position: fixed !important;
+  border-bottom-style: solid;
+  backdrop-filter: blur(12px);
+}

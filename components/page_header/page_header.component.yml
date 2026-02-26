@@ -1,0 +1,24 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Page Header
+status: stable
+group: Sections
+description: Page title header bar with configurable container width.
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+      title: Page title
+      description: Main heading text for the page (required)
+      examples: ["About The Company"]
+    container:
+      type: string
+      title: Container width
+      description: Choose narrow (max-w-5xl) for content pages or normal (max-w-7xl) for wider layouts
+      enum:
+        - normal
+        - narrow
+      default: normal
+      examples: ["normal", "narrow"]

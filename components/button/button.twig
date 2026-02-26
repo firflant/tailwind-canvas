@@ -1,0 +1,54 @@
+{#
+/**
+ * @file
+ * Button component template.
+ *
+ * Available variables:
+ * - text: Button text
+ * - url: Link URL
+ * - variant: Button variant (primary, secondary, outline, bare, dark)
+ * - size: Button size (small, medium, large)
+ * - class: Custom CSS classes to add to the button
+ * - attributes: Additional HTML attributes
+ */
+#}
+{% set size_classes = {
+  'small': 'px-3 py-1.5 text-sm',
+  'medium': 'px-4 py-2 text-base',
+  'large': 'px-6 py-3 text-lg'
+} %}
+
+{% set variant_classes = {
+  'primary': 'bg-primary-500 hover:bg-primary-400 text-zinc-950 border-transparent shadow-lg hover:shadow-xl',
+  'secondary': 'bg-zinc-800 hover:bg-zinc-700 text-stone-200 border-transparent',
+  'outline': 'bg-transparent text-primary-500 hover:text-primary-400 border-primary-500',
+  'bare': 'bg-transparent text-primary-500 hover:text-primary-400 border-transparent',
+  'dark': 'bg-zinc-900 hover:bg-zinc-800 text-stone-300 border-transparent shadow-md hover:shadow-lg'
+} %}
+
+{% set base_classes = 'inline-flex items-center justify-center font-medium rounded-md border transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 no-underline' %}
+{% set resolved_size = size|default('medium') %}
+{% set resolved_variant = variant|default('primary') %}
+{% set resolved_url = url|default('#') %}
+{% set resolved_text = text|default('') %}
+{% set icon_content = icon|default(slots.icon|default('')) %}
+
+{% set class_list = [
+  base_classes,
+  size_classes[resolved_size]|default(size_classes['medium']),
+  variant_classes[resolved_variant]|default(variant_classes['primary'])
+] %}
+{% if class %}
+  {% set class_list = class_list|merge([class]) %}
+{% endif %}
+{% set all_classes = class_list|join(' ') %}
+
+<a href="{{ resolved_url }}" class="{{ all_classes }}" {{ attributes|default(create_attribute()) }}>
+  {% if icon_content %}
+    <span class="mr-2">
+      {{ icon_content }}
+    </span>
+  {% endif %}
+  {{ resolved_text }}
+</a>
+

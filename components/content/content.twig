@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Content SDC: universal centered layout container.
+ *
+ * Props: container ('normal'|'narrow')
+ * Slots: children
+ */
+#}
+{% set container_class = (container == 'narrow') ? 'max-w-5xl' : 'max-w-7xl' %}
+
+<main id="main-content" role="main" class="bg-zinc-900 min-h-screen">
+  <div class="{{ container_class }} mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 text-stone-200">
+    {% block children %}
+      {{ children|default(slots.children|default('')) }}
+    {% endblock %}
+  </div>
+</main>

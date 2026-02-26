@@ -1,6 +1,6 @@
 # Tailwind Theme
 
-A clean, blank Drupal 11 tailwind theme built with Tailwind CSS.
+A clean, blank Drupal 11 Tailwind CSS theme built for Canvas.
 
 ## Features
 

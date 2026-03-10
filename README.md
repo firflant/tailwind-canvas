@@ -14,22 +14,17 @@ A clean, blank Drupal 11 Tailwind CSS theme built for Canvas.
 
 1. Install dependencies:
    ```bash
-   yarn install
+   npm install
    ```
 
-2. Build CSS for development:
+2. Build CSS:
    ```bash
-   yarn build:dev
+   npm run build
    ```
 
 3. Watch for changes during development:
    ```bash
-   yarn dev
-   ```
-
-4. Build CSS for production:
-   ```bash
-   yarn build
+   npm run dev
    ```
 
 ## Structure
